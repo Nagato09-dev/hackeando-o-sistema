@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101713">
+  <meta name="description" content="Campanha de investigação digital. Sistemas e terminais são fictícios e simulados localmente.">
+  <title>Hackeando o Sistema — Arquivo de Incidente</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/terminal.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <script defer src="js/data.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/progression.js"></script>
+  <script defer src="js/challenges.js"></script>
+  <script defer src="js/terminal.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <div class="boot-screen" id="boot-screen" aria-hidden="true">
+    <div class="boot-mark"><span class="mark-glyph">HS</span><span>ARQUIVO DE INCIDENTE</span></div>
+    <div class="boot-lines" id="boot-lines"></div>
+    <div class="boot-progress"><span></span></div>
+  </div>
+  <div class="app-shell" id="app-shell" hidden>
+    <header class="topbar">
+      <a class="brand" href="#inicio" data-route="home" aria-label="Hackeando o Sistema — início">
+        <span class="brand-mark" aria-hidden="true"><i></i><b>HS</b></span>
+        <span class="brand-name">HACKEANDO<span>O SISTEMA</span></span>
+      </a>
+      <div class="topbar-center"><span class="live-dot"></span><span>AMBIENTE SIMULADO</span><span class="topbar-separator">/</span><span id="top-operator">OPERADOR 01</span></div>
+      <button class="icon-button audio-toggle" id="audio-toggle" type="button" aria-label="Ativar ou desativar áudio" title="Áudio ligado/desligado"><span aria-hidden="true">♫</span><span class="audio-state">OFF</span></button>
+    </header>
+    <div class="workspace">
+      <aside class="sidebar" aria-label="Navegação principal">
+        <div class="sidebar-label">CENTRAL DE OPERAÇÕES</div>
+        <nav class="side-nav">
+          <button class="nav-item active" data-route="home" type="button"><span class="nav-index">00</span><span>Visão geral</span></button>
+          <button class="nav-item" data-route="missions" type="button"><span class="nav-index">01</span><span>Missões</span><span class="nav-count" id="nav-mission-count">01</span></button>
+          <button class="nav-item" data-route="stats" type="button"><span class="nav-index">02</span><span>Relatório</span></button>
+          <button class="nav-item" data-route="settings" type="button"><span class="nav-index">03</span><span>Preferências</span></button>
+        </nav>
+        <div class="sidebar-spacer"></div>
+        <div class="case-stamp"><span class="stamp-ring">HS</span><span><b>CASO Nº 0841</b><small>ACESSO AUTORIZADO</small></span></div>
+        <div class="sidebar-foot">SISTEMA LOCAL <span>v1.0.0</span></div>
+      </aside>
+      <main class="main-content" id="main-content" tabindex="-1">
+        <section class="view active" id="view-home" aria-labelledby="home-title">
+          <div class="page-kicker"><span>ARQUIVO / 0841</span><span>PROTOCOLO DE INVESTIGAÇÃO DIGITAL</span></div>
+          <div class="hero-block">
+            <div class="hero-copy">
+              <p class="eyebrow"><span class="status-square"></span> ACESSO AUTORIZADO · SUA MISSÃO COMEÇA AGORA</p>
+              <h1 id="home-title">HACKEANDO<br><em>O SISTEMA</em></h1>
+              <p class="hero-description">Investigue sinais, conecte evidências e resolva o que foi deixado para trás. Cada terminal é fictício. Cada resposta, sua.</p>
+              <div class="hero-actions"><button class="button button-primary" id="start-operation" type="button"><span>INICIAR OPERAÇÃO</span><span aria-hidden="true">↗</span></button><button class="button button-secondary" id="continue-operation" type="button"><span>CONTINUAR</span><span class="continue-label" id="continue-label">DO PONTO SALVO</span></button></div>
+              <div class="hero-note"><span class="note-line"></span><span>10 OPERAÇÕES · CAMPANHA OFFLINE · PROGRESSO LOCAL</span></div>
+            </div>
+            <div class="hero-art" role="img" aria-label="Ficha de evidência do caso 0841 com um fragmento de sinal recuperado">
+              <div class="caseboard-top"><span>FICHA DE EVIDÊNCIA <b>0841-A</b></span><span>ARQUIVO RECUPERADO · 03:17:04</span></div>
+              <div class="evidence-slip"><div class="slip-index"><span>FRAGMENTO</span><strong>01</strong><small>ORIGEM<br>NÃO VERIFICADA</small></div><div class="slip-main"><div class="wave-label"><span>PORTADORA / 8.4 kHz</span><span>CAPTURA BRUTA</span></div><svg class="signal-wave" viewBox="0 0 420 100" role="presentation" aria-hidden="true"><path class="wave-grid" d="M0 20H420M0 50H420M0 80H420M70 0V100M140 0V100M210 0V100M280 0V100M350 0V100"/><path class="wave-path" d="M0 51H42L55 48L64 53L77 51L88 51L99 16L110 84L120 50L145 51L157 47L169 54L181 50L195 51L208 35L219 65L229 50L253 51L265 49L277 51L290 50L302 21L313 79L324 50L347 51L360 47L372 53L385 50H420"/></svg><div class="wave-footer"><span>0.00 s</span><span>••••••••••••••••••••</span><span>2.80 s</span></div></div><span class="evidence-stamp">EM ANÁLISE</span></div>
+              <div class="caseboard-bottom"><span><i></i> REGISTRO ÍNTEGRO</span><span>ACESSO LOCAL · SEM REDE</span></div>
+            </div>
+          </div>
+          <div class="section-rule"><span>ESTADO DA INVESTIGAÇÃO</span><span>ATUALIZADO AGORA</span></div>
+          <div class="overview-grid">
+            <article class="stat-card"><div class="stat-head"><span>PROGRESSO</span><span class="micro-icon">↗</span></div><strong id="home-progress">00<span>/10</span></strong><div class="mini-track"><i id="home-progress-bar"></i></div><small>operações concluídas</small></article>
+            <article class="stat-card"><div class="stat-head"><span>EXPERIÊNCIA</span><span class="micro-icon">✳</span></div><strong><span id="home-level">01</span><span class="stat-suffix"> / <span id="home-rank">RECRUTA</span></span></strong><div class="mini-track"><i id="home-xp-bar"></i></div><small><span id="home-xp">0</span> XP acumulados</small></article>
+            <article class="stat-card next-card"><div class="stat-head"><span>PRÓXIMA PISTA</span><span class="status-chip" id="next-status">AGUARDANDO</span></div><strong class="next-title" id="next-mission-title">Primeiro Contato</strong><small id="next-mission-detail">Missão 01 · Recruta</small><button class="text-button" id="open-next-mission" type="button">ABRIR DOSSIÊ <span>→</span></button></article>
+          </div>
+          <div class="safety-note"><span class="safety-symbol">i</span><p><b>AMBIENTE DE SIMULAÇÃO.</b> Nenhuma conexão real é feita. Todos os sistemas, endereços e dados pertencem à narrativa do jogo.</p><span class="note-code" id="storage-state">SALVAMENTO LOCAL</span></div>
+        </section>
+        <section class="view" id="view-missions" aria-labelledby="missions-title">
+          <div class="page-kicker"><span>ARQUIVO / MISSÕES</span><span>CADEIA DE CUSTÓDIA: INTACTA</span></div>
+          <div class="page-heading"><div><p class="eyebrow">ÍNDICE DE OPERAÇÕES</p><h1 id="missions-title">Dossiês <em>abertos.</em></h1><p class="muted">A sequência é linear. Conclua uma operação para liberar a próxima.</p></div><div class="heading-count"><strong id="mission-count-big">01</strong><span>/ 10 LIBERADAS</span></div></div>
+          <div class="mission-list" id="mission-list" aria-live="polite"></div>
+        </section>
+        <section class="view" id="view-mission" aria-labelledby="mission-title">
+          <div class="page-kicker"><button class="back-link" data-route="missions" type="button">← VOLTAR AOS DOSSIÊS</button><span id="mission-breadcrumb">OPERAÇÃO 01 / 10</span></div>
+          <div class="mission-heading"><div><p class="eyebrow" id="mission-difficulty">DIFICULDADE · INICIAL</p><h1 id="mission-title">Primeiro contato</h1><p class="mission-description" id="mission-description"></p></div><div class="mission-reward"><span>RECOMPENSA</span><b>+<i id="mission-xp">100</i> XP</b></div></div>
+          <div class="mission-objective"><span class="objective-label">OBJETIVO</span><p id="mission-objective-text"></p><div class="objective-progress"><span id="objective-step">ETAPA 01</span><span id="objective-state">EM ANDAMENTO</span></div></div>
+          <div class="mission-grid">
+            <article class="challenge-panel"><div class="panel-topline"><span><i class="panel-dot"></i> INTERFACE DE DESAFIO</span><span id="challenge-type-label">SIMULAÇÃO</span></div><div class="challenge-content" id="challenge-content"></div><div class="challenge-feedback" id="challenge-feedback" role="status" aria-live="polite"></div></article>
+            <aside class="terminal-panel"><div class="panel-topline"><span><i class="panel-dot panel-dot-red"></i> TERMINAL / LOCAL</span><span>SESSÃO SEGURA</span></div><div class="terminal-screen" id="terminal-screen" role="log" aria-live="polite"><div class="terminal-line terminal-muted">Nó de investigação pronto.</div><div class="terminal-line">Digite <b>help</b> para ver comandos.</div></div><form class="terminal-form" id="terminal-form"><label for="terminal-input" class="terminal-prompt">&gt;</label><input id="terminal-input" name="command" autocomplete="off" spellcheck="false" placeholder="digite um comando" aria-label="Comando fictício"><button type="submit" aria-label="Executar comando">↵</button></form><div class="terminal-footer"><span>FICTÍCIO · SEM ACESSO À REDE</span><span id="terminal-clock">00:00:00</span></div></aside>
+          </div>
+          <div class="mission-bottom"><span class="mission-footnote"><i></i> <span id="mission-save-label">OPERAÇÃO SALVA AUTOMATICAMENTE</span></span><button class="button button-secondary" data-route="missions" type="button">FECHAR DOSSIÊ</button></div>
+        </section>
+        <section class="view" id="view-stats" aria-labelledby="stats-title">
+          <div class="page-kicker"><span>ARQUIVO / RELATÓRIO</span><span>REGISTRO PESSOAL</span></div>
+          <div class="page-heading"><div><p class="eyebrow">ANÁLISE DE DESEMPENHO</p><h1 id="stats-title">Seu <em>relatório.</em></h1><p class="muted">Tudo calculado neste dispositivo. Nada é enviado.</p></div><span class="report-seal">HS<br><small>LOCAL</small></span></div>
+          <div class="report-stats"><article class="report-card"><span>XP TOTAL</span><strong id="stats-xp">0</strong><small>pontos de experiência</small></article><article class="report-card"><span>OPERAÇÕES</span><strong id="stats-completed">0<span>/10</span></strong><small>missões concluídas</small></article><article class="report-card"><span>TEMPO DE JOGO</span><strong id="stats-time">00:00</strong><small>neste dispositivo</small></article><article class="report-card"><span>PONTUAÇÃO TOTAL</span><strong id="stats-total-score">0</strong><small>soma das operações</small></article><article class="report-card"><span>MELHOR PONTUAÇÃO</span><strong id="stats-score">0</strong><small>recorde individual</small></article></div>
+          <div class="report-columns"><article class="report-section"><div class="section-rule"><span>PROGRESSÃO DE NÍVEL</span><span id="stats-rank">RECRUTA</span></div><div class="level-row"><span class="level-badge" id="stats-level">01</span><div class="level-detail"><b id="stats-level-title">Recruta</b><div class="xp-track"><i id="stats-xp-bar"></i></div><small id="stats-xp-next">0 / 250 XP</small></div></div><div class="rank-list" id="rank-list"></div></article><article class="report-section"><div class="section-rule"><span>CONQUISTAS</span><span id="achievement-total">0/5</span></div><div class="achievement-list" id="achievement-list"></div></article></div>
+          <div class="section-rule history-rule"><span>HISTÓRICO DE OPERAÇÕES</span><span>ÚLTIMOS REGISTROS</span></div><ol class="history-list" id="history-list"></ol>
+        </section>
+        <section class="view" id="view-settings" aria-labelledby="settings-title">
+          <div class="page-kicker"><span>ARQUIVO / PREFERÊNCIAS</span><span>CONFIGURAÇÃO LOCAL</span></div><div class="page-heading"><div><p class="eyebrow">PERSONALIZAÇÃO</p><h1 id="settings-title">Preferências <em>do operador.</em></h1><p class="muted">As opções ficam salvas neste navegador.</p></div></div>
+          <div class="settings-list"><label class="setting-row"><span><b>Efeitos sonoros</b><small>Sons de confirmação, erro e terminal. Só iniciam após interação.</small></span><input id="settings-audio" type="checkbox"><i class="toggle-ui"></i></label><label class="setting-row"><span><b>Reduzir movimento</b><small>Suaviza animações e transições visuais.</small></span><input id="settings-motion" type="checkbox"><i class="toggle-ui"></i></label><label class="setting-row"><span><b>Nome do operador</b><small>Identificação exibida nesta sessão local.</small></span><input id="settings-name" class="text-setting" type="text" maxlength="20" value="OPERADOR 01"></label></div>
+          <div class="danger-zone"><div><span class="danger-label">ZONA DE REINICIALIZAÇÃO</span><h2>Apagar o arquivo de progresso?</h2><p>Missões, pontuação, conquistas e preferências voltarão ao início. A ação não pode ser desfeita.</p></div><button class="button button-danger" id="reset-game" type="button">REINICIAR JOGO</button></div>
+        </section>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <footer class="site-foot"><span>HACKEANDO O SISTEMA <i>·</i> OBRA DE FICÇÃO</span><span>SEM REDE <i>·</i> SEM CONTAS <i>·</i> PROGRESSO LOCAL</span></footer>
+  </div>
+</body>
+</html>

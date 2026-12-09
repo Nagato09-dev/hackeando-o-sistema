@@ -1,0 +1,18 @@
+window.addEventListener('load',()=>{const out=document.getElementById('results'),summary=document.getElementById('summary');let pass=0,fail=0;function test(name,fn){const li=document.createElement('li');try{fn();li.className='pass';li.textContent='PASS — '+name;pass++;}catch(e){li.className='fail';li.textContent='FAIL — '+name+': '+e.message;fail++;}out.append(li);}function eq(a,b){if(JSON.stringify(a)!==JSON.stringify(b))throw Error(`${JSON.stringify(a)} != ${JSON.stringify(b)}`);}
+const m=GameData.missions;
+test('há dez missões ordenadas',()=>{eq(m.length,10);eq(m.map(x=>x.id),[1,2,3,4,5,6,7,8,9,10]);});
+test('terminal exige help seguido de status',()=>{const s={};eq(GameChallenges.commandStep(m[0],'help',s).complete,false);eq(GameChallenges.commandStep(m[0],'status',s).complete,true);});
+test('senha da missão 2 valida e informa erro posicional',()=>{eq(GameChallenges.response(m[1],'2357',{}).ok,true);eq(GameChallenges.response(m[1],'2375',{}).message.includes('posição correta'),true);});
+test('senha de auditoria valida e retorna dicas posicionais',()=>{eq(GameChallenges.response(m[2],'104',{}).ok,true);eq(GameChallenges.response(m[2],'100',{}).message.includes('posição correta'),true);});
+test('arquivo não aceita resposta antes da cadeia de inspeção',()=>{eq(GameChallenges.response(m[3],'orion',{}).ok,false);const progress={};eq(GameChallenges.commandStep(m[3],'scan',progress).complete,false);eq(GameChallenges.commandStep(m[3],'open evidence.log',progress).complete,true);progress.commandsReady=true;eq(GameChallenges.response(m[3],'orion',progress).ok,true);});
+test('sequência de frequência valida o próximo valor',()=>eq(GameChallenges.response(m[4],'17',{}).ok,true));
+test('padrão triangular valida próximo valor',()=>eq(GameChallenges.response(m[5],'21',{}).ok,true));
+test('memória valida os símbolos na ordem apresentada',()=>{eq(GameChallenges.response(m[6],'▲ ● ■ ◆',{}).ok,true);eq(GameChallenges.response(m[6],'▲ ■ ● ◆',{}).ok,false);});
+test('cifra César aceita frase sem diferença de caixa',()=>eq(GameChallenges.response(m[7],'MENSAGEM ENCONTRADA',{}).ok,true));
+test('dedução cruza as três pistas',()=>eq(GameChallenges.response(m[8],'403',{}).ok,true));
+test('operação final exige código e confirmação',()=>{const step=GameChallenges.response(m[9],'619',{});eq(step.stage,true);eq(GameChallenges.response(m[9],'origem confirmada',{finalStep:1}).ok,true);});
+test('progressão concede XP, libera a próxima e não duplica o tempo total',()=>{const s={completed:[],unlocked:1,xp:0,score:0,bestScore:0,totalSeconds:75,history:[],achievements:[],missionTimes:{}};const r=GameProgression.completeMission(s,m[0],30,0);eq(s.unlocked,2);eq(s.completed,[1]);eq(s.totalSeconds,75);if(r.xp<=m[0].reward)throw Error('bônus de tempo/precisão ausente');});
+test('nível e classificação usam o XP acumulado',()=>{eq(GameProgression.levelFor(500),3);eq(GameProgression.rankFor(800).name,'Especialista');});
+test('leitura restaura dados serializados do localStorage',()=>{const key=GameStorage.key,original=localStorage.getItem(key);try{localStorage.setItem(key,JSON.stringify({xp:432,unlocked:4,settings:{audio:true}}));const loaded=GameStorage.read();eq(loaded.xp,432);eq(loaded.unlocked,4);eq(loaded.settings.audio,true);eq(loaded.completed,[]);}finally{if(original===null)localStorage.removeItem(key);else localStorage.setItem(key,original);}});
+test('normalização resiste a conteúdo inválido',()=>{localStorage.setItem(GameStorage.key,'{inválido');eq(GameStorage.read().xp,0);GameStorage.save();});
+summary.textContent=`${pass} passaram · ${fail} falharam`;summary.className=fail?'fail':'pass';});
