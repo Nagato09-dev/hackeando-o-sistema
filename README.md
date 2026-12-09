@@ -45,7 +45,6 @@ js/
 assets/
   favicon.svg
   banner-hackeando-o-sistema.webp
-LICENSE
 tests/
   logic.test.html         página de teste local
   logic.test.js           casos da lógica da campanha
@@ -73,4 +72,4 @@ O terminal só interpreta comandos predefinidos e imprime respostas narrativas. 
 
 ## Créditos
 
-Projeto criado para o portfólio de Gabriel Lúcio de Araújo — [@gabrielaraujo-eng](https://github.com/gabrielaraujo-eng).
+Conceito e criação: Gabriel Lúcio de Araújo — [github.com/gabrielaraujo-eng](https://github.com/gabrielaraujo-eng).
