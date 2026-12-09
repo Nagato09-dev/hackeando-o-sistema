@@ -4,7 +4,9 @@ Jogo de investigação digital fictícia feito com HTML5, CSS3 e JavaScript puro
 
 ![Linguagem principal](https://img.shields.io/github/languages/top/Nagato09-dev/hackeando-o-sistema) ![Linguagens](https://img.shields.io/github/languages/count/Nagato09-dev/hackeando-o-sistema) ![Tamanho do código](https://img.shields.io/github/languages/code-size/Nagato09-dev/hackeando-o-sistema)
 
-![Banner do jogo Hackeando o Sistema, com o título em verde e uma janela de terminal](assets/banner-hackeando-o-sistema-terminal.webp)
+[![Banner do jogo Hackeando o Sistema, com o título em verde e uma janela de terminal](assets/banner-hackeando-o-sistema-terminal.webp)](https://nagato09-dev.github.io/hackeando-o-sistema/)
+
+**[▶ Jogar agora](https://nagato09-dev.github.io/hackeando-o-sistema/)** · **[Ver o código no GitHub](https://github.com/Nagato09-dev/hackeando-o-sistema)**
 
 ## Objetivo
 
