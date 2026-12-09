@@ -34,6 +34,7 @@ css/
   style.css              identidade visual, layout e responsividade
   terminal.css           superfícies de terminal e desafios
   animations.css         movimentos e redução de movimento
+  hacker-terminal.css    tema preto e verde com detalhes vermelhos
 js/
   data.js                missões, recompensas, pistas e conquistas
   storage.js             leitura e salvamento do progresso
